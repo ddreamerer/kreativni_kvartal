@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Концерты | Креативный Квартал</title>
+    <style>
+        :root {
+            --navy: #0C2C47;
+            --green: #2D5652;
+            --yellow: #E2A54D;
+            --aqua: #97D3CD;
+            --pink: #EFEAE6;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --transition: 0.3s ease;
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        html { 
+            scroll-behavior: smooth; 
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+        }
+        ul { 
+            list-style: none; 
+        }
+        img { 
+            max-width: 100%; 
+            display: block; 
+            border-radius: var(--radius); 
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .logo span { 
+            color: var(--yellow); 
+        }
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity var(--transition);
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-menu a:hover {
+            opacity: 1;
+            border-bottom-color: var(--yellow);
+        }
+        .nav-menu .order-btn {
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            opacity: 1;
+            border-bottom: none;
+            transition: all var(--transition);
+        }
+        .nav-menu .order-btn:hover {
+            transform: scale(1.05);
+            background: #d4953a;
+            border-bottom: none;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(226,165,77,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(226,165,77,0.5);
+            background: #d4953a;
+        }
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--navy);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--navy);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+        .btn-light {
+            display: inline-block;
+            background: var(--white);
+            color: var(--navy);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--transition);
+        }
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+        }
+
+        .hero {
+            padding: 100px 0 120px;
+            color: var(--white);
+            text-align: center;
+            background: linear-gradient(135deg, var(--navy), var(--green));
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: var(--yellow);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: var(--aqua);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+        .hero .container { 
+            position: relative; 
+            z-index: 1; 
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 span { 
+            color: var(--yellow); 
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 35px;
+            opacity: 0.9;
+        }
+        .hero .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .section { 
+            padding: 80px 0; 
+        }
+        .section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--navy);
+        }
+        .section .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: -10px auto 50px;
+            opacity: 0.8;
+        }
+        .section.bg-pink { 
+            background: var(--pink); 
+            border-radius: 20px; 
+            padding: 60px 40px; 
+        }
+        .section.bg-aqua { 
+            background: var(--aqua); 
+            border-radius: 20px; 
+            padding: 60px 40px; 
+        }
+        .section.bg-yellow { 
+            background: var(--yellow); 
+            border-radius: 20px; 
+            padding: 60px 40px; 
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text p {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+        .about-text ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .about-text ul li::before {
+            content: "✅ ";
+            color: var(--green);
+            font-weight: 700;
+        }
+        .about-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--yellow);
+        }
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+        .service-card p { 
+            opacity: 0.8; 
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .advantage-card {
+            background: var(--white);
+            padding: 30px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--yellow);
+            transform: scaleX(0);
+            transition: transform var(--transition);
+        }
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+        .advantage-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+        .advantage-card h4 {
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .advantage-card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .price-card {
+            background: var(--white);
+            padding: 40px 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            position: relative;
+        }
+        .price-card:hover {
+            transform: scale(1.03);
+        }
+        .price-card.featured {
+            border: 3px solid var(--yellow);
+            transform: scale(1.05);
+            background: #fefaf5;
+        }
+        .price-card.featured:hover {
+            transform: scale(1.08);
+        }
+        .price-card .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--yellow);
+            color: var(--navy);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .price-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--green);
+            margin: 15px 0;
+        }
+        .price-card ul {
+            text-align: left;
+            margin: 20px 0 30px;
+            padding-left: 10px;
+        }
+        .price-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .price-card ul li::before {
+            content: "✓ ";
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            transition: transform var(--transition);
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .team-member {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        .team-member .avatar {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .team-member h4 {
+            font-size: 1.2rem;
+            color: var(--navy);
+        }
+        .team-member p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        .cta-block {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .cta-block h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+        .cta-block p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .order-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--navy);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all var(--transition);
+            background: var(--white);
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--yellow);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-message {
+            margin-top: 15px;
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--pink);
+            padding: 40px;
+            border-radius: var(--radius);
+        }
+        .contacts-grid h3 {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        .contacts-grid p {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; gap: 12px; }
+            .nav-menu { justify-content: center; gap: 14px; }
+            .nav-menu a { font-size: 0.85rem; }
+            .hero { padding: 60px 0 80px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            .about-grid, .contacts-grid, .form-row { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: scale(1); }
+            .section { padding: 50px 0; }
+            .section h2 { font-size: 2rem; }
+            .section.bg-pink, .section.bg-aqua, .section.bg-yellow { padding: 30px 20px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-grid img { height: 200px; }
+            .about-image img { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🏢 Креативный <span>Квартал</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#pricing">Цены</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="kontakti (1).html">Контакты</a></li>
+                <li><a href="#order" class="order-btn">📩 Заявка</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Организация концертов <br><span>под ключ</span></h1>
+                <p>Площадка, артисты, свет и звук — от камерных вечеров до больших шоу</p>
+                <div class="buttons">
+                    <a href="#services" class="btn-light">Смотреть услуги</a>
+                    <a href="#order" class="btn-primary">Оформить заявку</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section container">
+            <h2>О нас</h2>
+            <p class="subtitle">Агентство полного цикла с 10-летним опытом</p>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Креативный Квартал</strong> — команда профессионалов, создающая события, которые запоминаются надолго.</p>
+                    <p>Мы работаем с артистами разных жанров: от камерных акустических вечеров до масштабных рок-фестивалей.</p>
+                    <ul>
+                        <li>Полное техническое оснащение</li>
+                        <li>Подбор артистов под ваш бюджет</li>
+                        <li>Работа с площадками любой сложности</li>
+                        <li>Юридическое сопровождение</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/600x400/2D5652/FFFFFF?text=Концерт" alt="Концерт">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section container bg-pink">
+            <h2>УСЛУГИ</h2>
+            <p class="subtitle">Три направления — один стандарт качества</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎤</div>
+                    <h3>Организация концертов</h3>
+                    <p>Площадка, артисты, свет и звук — от камерных вечеров до больших шоу</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎵</div>
+                    <h3>Подбор артистов</h3>
+                    <p>Хедлайнеры, кавер-бэнды, диджеи и молодые таланты</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔊</div>
+                    <h3>Звук и свет</h3>
+                    <p>Профессиональное оборудование, звукорежиссёры и световые шоу</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Полное сопровождение</h3>
+                    <p>Договоры, страхование, работа с площадкой и СМИ</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantages" class="section container">
+            <h2>ПОЧЕМУ МЫ</h2>
+            <p class="subtitle">Преимущества агентства</p>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="icon">🤝</div>
+                    <h4>Единый менеджер</h4>
+                    <p>Один человек ведёт всю коммуникацию</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">📊</div>
+                    <h4>Прозрачная смета</h4>
+                    <p>Фиксированная стоимость до старта</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">🎨</div>
+                    <h4>Свой стиль</h4>
+                    <p>Всё в едином стиле</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="icon">⚡</div>
+                    <h4>Быстрый старт</h4>
+                    <p>Начинаем работу в день обращения</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="section container bg-yellow">
+            <h2 style="color: var(--navy);">Стоимость</h2>
+            <p class="subtitle" style="color: var(--navy); opacity: 0.8;">Выберите подходящий пакет</p>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Стандарт</h3>
+                    <div class="price">от 150 000 ₽</div>
+                    <ul>
+                        <li>Подбор артистов</li>
+                        <li>Базовое звуковое оборудование</li>
+                        <li>Световое оформление</li>
+                        <li>До 3 часов</li>
+                    </ul>
+                    <a href="#order" class="btn-outline">Заказать</a>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">Популярный</div>
+                    <h3>Премиум</h3>
+                    <div class="price">от 500 000 ₽</div>
+                    <ul>
+                        <li>Хедлайнеры и звёзды</li>
+                        <li>Профессиональный звук и свет</li>
+                        <li>Видеосъёмка и монтаж</li>
+                        <li>До 6 часов</li>
+                        <li>Полное сопровождение</li>
+                    </ul>
+                    <a href="#order" class="btn-primary">Заказать</a>
+                </div>
+                <div class="price-card">
+                    <h3>VIP</h3>
+                    <div class="price">от 1 200 000 ₽</div>
+                    <ul>
+                        <li>Эксклюзивный состав</li>
+                        <li>Оснащение премиум-класса</li>
+                        <li>Выездная студия</li>
+                        <li>Полный продакшн</li>
+                        <li>Работа с площадкой и СМИ</li>
+                    </ul>
+                    <a href="#order" class="btn-outline">Заказать</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section container">
+            <h2>ГАЛЕРЕЯ</h2>
+            <p class="subtitle">Фотографии с наших концертов</p>
+            <div class="gallery-grid">
+                <img src="https://via.placeholder.com/400x250/2D5652/FFFFFF?text=Рок" alt="Рок">
+                <img src="https://via.placeholder.com/400x250/97D3CD/FFFFFF?text=Акустика" alt="Акустика">
+                <img src="https://via.placeholder.com/400x250/E2A54D/FFFFFF?text=Фестиваль" alt="Фестиваль">
+                <img src="https://via.placeholder.com/400x250/EFEAE6/0C2C47?text=Джаз" alt="Джаз">
+                <img src="https://via.placeholder.com/400x250/0C2C47/FFFFFF?text=Оркестр" alt="Оркестр">
+                <img src="https://via.placeholder.com/400x250/2D5652/FFFFFF?text=Open+mic" alt="Open mic">
+            </div>
+        </section>
+
+        <section id="team" class="section container bg-aqua">
+            <h2>КОМАНДА</h2>
+            <p class="subtitle">Люди, которые собирают проекты</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="avatar">👩</div>
+                    <h4>Анна</h4>
+                    <p>Продюсер концертов</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">👨‍🍳</div>
+                    <h4>Дмитрий</h4>
+                    <p>Шеф-повар-партнёр</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">🎨</div>
+                    <h4>Мария</h4>
+                    <p>Дизайнер</p>
+                </div>
+                <div class="team-member">
+                    <div class="avatar">👨‍💻</div>
+                    <h4>Елена</h4>
+                    <p>IT-директор</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.1rem; opacity: 0.8;">
+                Продюсеры, повара, дизайнеры и разработчики работают как одна бригада
+            </p>
+        </section>
+
+        <section class="section container bg-pink">
+            <div class="cta-block">
+                <h2>Готовы начать?</h2>
+                <p>Свяжитесь с нами — мы обсудим ваш проект и подготовим предложение</p>
+                <a href="#order" class="btn-primary" style="font-size: 1.2rem; padding: 16px 48px;">📩 Оформить заявку</a>
+            </div>
+        </section>
+
+        <section id="order" class="section container bg-yellow">
+            <h2 style="color: var(--navy);">Оформить заявку</h2>
+            <p class="subtitle" style="color: var(--navy); opacity: 0.8;">Заполните форму — мы свяжемся с вами через 15 минут</p>
+            <form id="orderForm" class="order-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ваше имя *</label>
+                        <input type="text" name="client_name" required placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" name="phone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="ivan@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Желаемая дата</label>
+                        <input type="date" name="event_date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Количество зрителей</label>
+                        <input type="number" name="audience_count" placeholder="200">
+                    </div>
+                    <div class="form-group">
+                        <label>Бюджет (₽)</label>
+                        <input type="text" name="budget" placeholder="500 000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Дополнительная информация</label>
+                    <textarea name="message" rows="4" placeholder="Расскажите о ваших пожеланиях..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; font-size:1.2rem;">📩 Отправить заявку</button>
+                <div id="formMessage" style="margin-top:15px; text-align:center;"></div>
+            </form>
+        </section>
+
+        <section id="contacts" class="section container">
+            <h2>Контакты</h2>
+            <div class="contacts-grid">
+                <div>
+                    <h3>Свяжитесь с нами</h3>
+                    <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+                    <p><strong>Email:</strong> info@kreativ-kvartal.ru</p>
+                    <p><strong>Адрес:</strong> г. Москва, ул. Тверская, д. 12</p>
+                </div>
+                <div>
+                    <h3>Часы работы</h3>
+                    <p>Пн–Пт: 10:00 – 20:00</p>
+                    <p>Сб: 12:00 – 18:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Креативный Квартал. Все права защищены.</p>
+            <p>Организация концертов в Москве и по всей России</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('formMessage');
+            msg.className = 'form-message success';
+            msg.textContent = '✅ Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
